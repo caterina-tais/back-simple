@@ -1,0 +1,69 @@
+@url_base=http://localhost:8000
+@user={{url_base}}/user
+@materia={{url_base}}/materias
+@usuario_materia={{url_base}}/usuario_materia
+@login={{url_base}}/login
+@access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjYXRlLmRlZnJhbmNoaXNAZXhhbXBsZS5jb20iLCJleHAiOjE3NTcwODAxOTN9.hQkkda-iqa2qq5a1k0r9Ei-OodcGclY15zhwlJ9cV5M
+
+### 🔐 LOGIN (obtenés el token)
+POST {{login}}
+Content-Type: application/x-www-form-urlencoded
+username=cate.defranchis@example.com
+&password=123
+
+### CREAR USUARIO (profe o alumno)
+POST {{user}}
+Content-Type: application/json
+
+{
+    "nombre": "cate",
+    "apellido": "defranchis",
+    "mail": "cate.defranchis@example.com",
+    "contrasena": "123",
+    "is_profe": true,
+    "dni": "47590378"
+}
+
+
+### CREAR MATERIA (solo profesor, requiere token)
+POST {{materia}}
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+    "nombre_materia": "Matematica"
+}
+
+### LISTAR TODAS LAS MATERIAS
+GET {{materia}}
+
+### OBTENER MATERIA x ID
+GET {{materia}}/5
+
+
+###ACTUALIZAR MATERIA (prof solo)
+PUT {{materia}}/5
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+    "nombre_materia": "Estadistica"
+}
+
+### ELIMINAR MATERIA (solo profesor)
+DELETE {{materia}}/5
+Authorization: Bearer {{access_token}}
+
+### ASIGNAR MATERIA A USUARIO (solo profesor)
+POST {{usuario_materia}}
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+    "id_usuario": 1,
+    "id_materia": 5
+}
+
+### LISTAR MATERIAS DE UN USUARIO (protegido)
+GET {{url_base}}/usuario/1/materias
+Authorization: Bearer {{access_token}}
